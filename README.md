@@ -3,6 +3,10 @@
 
 *University project at TU Darmstadt, summer semester 2025.*
 
+<p align="center">
+  <img src="images/insole.png" alt="ZappelSeppl sensor insole with FSR wiring, Arduino Nano RP2040 Connect and 9V battery" width="650">
+</p>
+
 This repository contains the full code for the **ZappelSeppl** project – a smart insole system that detects stress indicators based on **pressure (FSR sensors)** and **motion (IMU)**. The data is visualized live via a Python GUI using either a **USB serial** or a **Bluetooth Low Energy (BLE)** connection, depending on the use case.
 
 ## Project Summary

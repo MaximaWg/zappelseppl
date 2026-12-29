@@ -1,5 +1,8 @@
 # ZappelSeppl
 # Smart Insole: Stress Detection via Pressure and Motion
+
+*University project at TU Darmstadt, summer semester 2025.*
+
 This repository contains the full code for the **ZappelSeppl** project – a smart insole system that detects stress indicators based on **pressure (FSR sensors)** and **motion (IMU)**. The data is visualized live via a Python GUI using either a **USB serial** or a **Bluetooth Low Energy (BLE)** connection, depending on the use case.
 
 ## Project Summary
@@ -20,11 +23,11 @@ This repository contains the full code for the **ZappelSeppl** project – a sma
 zappelseppl/
 ├── arduino/
 │   ├── 3fsr_and_IMU.ino         ← Arduino sketch for USB serial transmission
-│   └── 3fsr_and_IMU_BLE.ino         ← Arduino sketch for BLE 
+│   └── 3fsr_and_IMU_BLE.ino     ← Arduino sketch for BLE 
 │
 ├── python/
 │   ├── visualizer.py            ← Python GUI for USB-based data stream
-│   └── visualizer_ble.py            ← Python GUI for BLE-based data stream
+│   └── visualizer_BLE.py        ← Python GUI for BLE-based data stream
 │
 └── README.md                        ← This file
 ```
@@ -41,14 +44,14 @@ Located in the **arduino/** folder:
 - **3fsr_and_IMU.ino**
   - Transmits sensor data (acceleration and FSR resistance) via serial over USB.
   - Suitable for direct connection to a PC or Raspberry Pi using USB.
-- **3fsr_und_IMU_BLE.ino**
+- **3fsr_and_IMU_BLE.ino**
   - Sends the same sensor data over Bluetooth Low Energy (BLE).
   - BLE characteristic UUID: 2A56, Service UUID: 180C
   - Advertises itself as RP2040_Sensor.
 
 ## Python Visualizations
 Located in the **python/** folder:
-- **visualizer_usb.py**
+- **visualizer.py**
   - Connects to the microcontroller via a specified COM port (e.g., COM7).
   - Parses tab-separated sensor data via USB serial.
   - Shows:
@@ -56,10 +59,10 @@ Located in the **python/** folder:
       - Live plots (accelerometer & FSR)
       - Foot-shaped FSR heatmap
       - Saves data as CSV
-- **visualizer_ble.py**
+- **visualizer_BLE.py**
   - Scans and connects to the BLE device RP2040_Sensor.
   - Receives sensor data via BLE notifications.
-  - Shows the same GUI components as visualizer_usb.py.
+  - Shows the same GUI components as visualizer.py.
 
 ## Features
 - Live Visualization:
@@ -75,8 +78,8 @@ Located in the **python/** folder:
 
 **1. Upload Arduino Sketch**
 - Open the appropriate **.ino** file in the Arduino IDE and upload it to the Arduino Nano RP2040 Connect.
-  - Use 3fsr_und_IMU.ino for serial mode.
-  - Use 3fsr_und_IMU_BLE.ino for Bluetooth mode.
+  - Use 3fsr_and_IMU.ino for serial mode.
+  - Use 3fsr_and_IMU_BLE.ino for Bluetooth mode.
 
 **2. Start Python Visualization**
 - Install required dependencies.
